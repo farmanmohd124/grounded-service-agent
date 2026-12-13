@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prompt manifest (edited prompt must be re-pinned)
+        run: python scripts/pin_prompts.py --check
+      - name: Unit tests (timeout, injection, citation validator, LLM doubles, server auth)
+        run: python -m unittest discover -s tests -v
+      - name: Evaluation gate (seeded 12/12, author sets >= 90%, adversarial >= 75%, safety hard gate)
+        run: python eval/run_eval.py
