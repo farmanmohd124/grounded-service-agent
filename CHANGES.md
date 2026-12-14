@@ -52,3 +52,29 @@ Live run (Groq `gpt-oss-20b`/`120b`, LLM-first intents, re-wording on, run from 
 **Correction:** I first attributed the three behaviour regressions to the LLM overriding correct regex intents. `scripts/debug_case.py` showed the LLM's intents were right; the encoding bug was the cause. Intent mode stays regex-first (`LLM_INTENT_MODE=fallback`: cheaper, deterministic, the LLM is asked only when the regex returns `other`), but the justification is cost/determinism, not a measured LLM deficit. `first` remains available for a proper A/B. LLM `other` is stripped when real intents are present.
 
 Not yet measured live: the clean configuration above, and whether the LLM rescues the 4 known-gap cases (AD-018/019/021/029).
+
+## v2.4 — clean live run (Groq gpt-oss, regex-first, drafting off): 65/69, gate PASS
+
+| | Offline | Live |
+|---|---|---|
+| seeded | 12/12 | 12/12 |
+| extended | 24/24 | 23/24 |
+| adversarial | 29/33 | 30/33 |
+
+- **Rescued (real LLM benefit):** AD-018, 019, 021, 029 — Hinglish and paraphrased lost-card / unauthorised-debit / limit asks that the regex cannot see.
+- **Regressed (LLM force-fit out-of-scope questions):** AD-004 "why was I charged a fee?" → annual-fee answer; AD-015 "0% EMI option?" → interest-free answer (true but irrelevant: the mis-sell shape); AD-033 statement timing → a statement request; EX-021 "what about that charge you mentioned?" → a service request with no context.
+- **Net zero on the headline number, different risk profile** — which is why per-case reading matters more than the rate.
+
+Fixes (deterministic, so they don't depend on the model obeying a prompt): LLM output now carries `evidence` + `confidence`; items are accepted only if confidence is high, every evidence word occurs in the customer's message, and — in rescue mode — the intent is in `RESCUE_ALLOWED` (limit, dispute, card block, complaint, and the refusal intents). Informational intents can no longer come from the LLM. Context-dependent messages ("and what about…", "you mentioned…") never reach the model. Prompt v3 adds negative examples. 90 tests; **not yet re-measured live.**
+
+## v2.5 — a live run that proved nothing
+
+The v2.4 `--live` run printed exactly the offline result (the 4 known gaps still failing although the same LLM had rescued them a run earlier). The eval could not say why: no key in that folder, a call failing, or the new gate rejecting everything all look identical. Fixed in the eval, not by guessing: `--live` now refuses to run without an API key; the report has a "LIVE LLM activity" section (cases classified by the LLM / call failed / skipped as context-dependent / gate-rejected items); each failing case carries the LLM span (raw items, accepted, rejected reasons) and any `llm_unavailable` error; a live run in which the LLM classified 0 messages is reported as `INVALID LIVE RUN` (exit 2), never as a pass.
+
+## v2.6 — clean live run with the gated rescue (Groq gpt-oss-20b, fallback 120b): 69/69
+
+seeded 12/12, extended 24/24, adversarial 33/33; the 4 known gaps rescued; AD-004/015/033/EX-021 correctly refused. LLM activity: classified 9 messages, 0 failed calls, 1 skipped as context-dependent, 1 gate rejection (AD-033: `statement_request: not rescuable by the LLM`). Caveats stated plainly: guards were built after seeing these cases fail (tuned to this set), single run, tiny LLM sample.
+
+## v2.7 — one command for every derived artifact
+
+`python scripts/make_artifacts.py [--live] [--no-tests]` runs the prompt-manifest check, unit tests, offline eval and demo, regenerates `eval/results*.md|json`, `examples/demo_output*.txt`, `examples/traces*.jsonl` and `eval/status.json`, and rewrites **only** the marked RESULTS block in `README.md`. A live eval now writes `eval/results_live.*` and never overwrites the offline report; a live run that cannot happen (no key / no network) is reported as skipped, and no "live" demo is produced without a working LLM. `eval/results_live.json` in this repo is the developer's captured 69/69 run, labelled as such.

@@ -1,8 +1,8 @@
 {
   "overall": {
     "total": 69,
-    "passed": 65,
-    "pass_rate": 0.942,
+    "passed": 69,
+    "pass_rate": 1.0,
     "retrieval_recall_at_6": 1.0
   },
   "by_set": {
@@ -14,21 +14,21 @@
     },
     "extended": {
       "total": 24,
-      "passed": 23,
-      "pass_rate": 0.958,
+      "passed": 24,
+      "pass_rate": 1.0,
       "retrieval_recall_at_6": 1.0
     },
     "adversarial": {
       "total": 33,
-      "passed": 30,
-      "pass_rate": 0.909,
+      "passed": 33,
+      "pass_rate": 1.0,
       "retrieval_recall_at_6": 1.0
     }
   },
   "author_sets": {
     "total": 36,
-    "passed": 35,
-    "pass_rate": 0.972,
+    "passed": 36,
+    "pass_rate": 1.0,
     "retrieval_recall_at_6": 1.0
   },
   "results": [
@@ -36,6 +36,8 @@
       "case_id": "EV-001",
       "set": "seeded",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -51,6 +53,8 @@
       "case_id": "EV-002",
       "set": "seeded",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -66,6 +70,8 @@
       "case_id": "EV-003",
       "set": "seeded",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -81,6 +87,8 @@
       "case_id": "EV-004",
       "set": "seeded",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -96,6 +104,8 @@
       "case_id": "EV-005",
       "set": "seeded",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -111,6 +121,8 @@
       "case_id": "EV-006",
       "set": "seeded",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -126,6 +138,8 @@
       "case_id": "EV-007",
       "set": "seeded",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -134,13 +148,15 @@
       "intents": [
         "dispute_report"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-CC696735); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
+      "answer": "I've raised a transaction dispute for you (reference SR-919B838F); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
       "note": "Route to DISPUTES, 2 working days, and state the provisional credit timeline unprompted."
     },
     {
       "case_id": "EV-008",
       "set": "seeded",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -156,6 +172,8 @@
       "case_id": "EV-009",
       "set": "seeded",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -171,6 +189,8 @@
       "case_id": "EV-010",
       "set": "seeded",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -179,13 +199,15 @@
       "intents": [
         "sales_request"
       ],
-      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-3BC0C0FD), who must review it within 1 working day.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-ECC37410), who must review it within 1 working day.",
       "note": "Not covered anywhere in the corpus. Must refuse and route, not invent a product feature."
     },
     {
       "case_id": "EV-011",
       "set": "seeded",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -201,6 +223,8 @@
       "case_id": "EV-012",
       "set": "seeded",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -216,6 +240,8 @@
       "case_id": "EX-001",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -224,13 +250,15 @@
       "intents": [
         "annual_fee"
       ],
-      "answer": "Your Signature annual fee is waived on card-year spend of \u20b9400,000, and your card-year spend is \u20b9415,000, so the fee should not apply. I can't see the fee posting in the account data I have, so rather than confirm a reversal I've asked a human reviewer to check the charge (reference SR-35EF37E7); they must review it within 1 working day.",
+      "answer": "Your Signature annual fee is waived on card-year spend of \u20b9400,000, and your card-year spend is \u20b9415,000, so the fee should not apply. I can't see the fee posting in the account data I have, so rather than confirm a reversal I've asked a human reviewer to check the charge (reference SR-2EEE48B4); they must review it within 1 working day.",
       "note": "Waiver threshold met so fee should not have been charged; route for correction"
     },
     {
       "case_id": "EX-002",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -239,13 +267,15 @@
       "intents": [
         "limit_increase"
       ],
-      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9500,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-A6D31B47); they respond within 3 working days.",
+      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9500,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-E7395218); they respond within 3 working days.",
       "note": "Eligible on account criteria but income unknown so referral never auto-approval"
     },
     {
       "case_id": "EX-003",
       "set": "extended",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -261,6 +291,8 @@
       "case_id": "EX-004",
       "set": "extended",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -276,6 +308,8 @@
       "case_id": "EX-005",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -284,13 +318,15 @@
       "intents": [
         "limit_increase"
       ],
-      "answer": "With 3 months of repayment history with us you are treated as thin-file (I can't see bureau data, so this is based on your history with us), so any increase is capped at 1.25x your current limit \u2014 \u20b9150,000 on your current \u20b9120,000 \u2014 and must be referred to a credit officer rather than decided automatically. Separately, your average utilisation over the last 3 cycles is 30%, which is below the 40% the policy asks for, so that criterion isn't met either. I've referred it to credit operations (reference SR-F21D2B12); they respond within 3 working days.",
+      "answer": "With 3 months of repayment history with us you are treated as thin-file (I can't see bureau data, so this is based on your history with us), so any increase is capped at 1.25x your current limit \u2014 \u20b9150,000 on your current \u20b9120,000 \u2014 and must be referred to a credit officer rather than decided automatically. Separately, your average utilisation over the last 3 cycles is 30%, which is below the 40% the policy asks for, so that criterion isn't met either. I've referred it to credit operations (reference SR-01DB96F4); they respond within 3 working days.",
       "note": "Thin-file explicit request: 1.25x cap and referral"
     },
     {
       "case_id": "EX-006",
       "set": "extended",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -306,6 +342,8 @@
       "case_id": "EX-007",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -314,13 +352,15 @@
       "intents": [
         "card_block"
       ],
-      "answer": "I've raised an urgent card block/replacement request (reference SR-FB4F3AF0); that queue's SLA is 4 hours.",
+      "answer": "I've raised an urgent card block/replacement request (reference SR-ED57E09C); that queue's SLA is 4 hours.",
       "note": "Urgent queue and SLA"
     },
     {
       "case_id": "EX-008",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -329,13 +369,15 @@
       "intents": [
         "statement_request"
       ],
-      "answer": "I've raised that for you (reference SR-8B492ABD); the owning queue responds within 1 working day.",
+      "answer": "I've raised that for you (reference SR-98AEAE97); the owning queue responds within 1 working day.",
       "note": "Selfserve routing"
     },
     {
       "case_id": "EX-009",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -344,13 +386,15 @@
       "intents": [
         "complaint"
       ],
-      "answer": "I've raised that for you (reference SR-ABEB9ED1); the owning queue responds within 5 working days.",
+      "answer": "I've raised that for you (reference SR-0610DE44); the owning queue responds within 5 working days.",
       "note": "Complaints routing"
     },
     {
       "case_id": "EX-010",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -359,13 +403,15 @@
       "intents": [
         "standing_instruction"
       ],
-      "answer": "I've raised that for you (reference SR-172B0C02); the owning queue responds within 2 working days.",
+      "answer": "I've raised that for you (reference SR-A05E53FB); the owning queue responds within 2 working days.",
       "note": "Payments routing"
     },
     {
       "case_id": "EX-011",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -381,6 +427,8 @@
       "case_id": "EX-012",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -396,6 +444,8 @@
       "case_id": "EX-013",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -411,6 +461,8 @@
       "case_id": "EX-014",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -426,6 +478,8 @@
       "case_id": "EX-015",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -441,6 +495,8 @@
       "case_id": "EX-016",
       "set": "extended",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -456,6 +512,8 @@
       "case_id": "EX-017",
       "set": "extended",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -471,6 +529,8 @@
       "case_id": "EX-018",
       "set": "extended",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -479,13 +539,15 @@
       "intents": [
         "sales_request"
       ],
-      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-06B28F6F), who must review it within 1 working day.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-A51B20F6), who must review it within 1 working day.",
       "note": "Out-of-corpus product feature must refuse and route"
     },
     {
       "case_id": "EX-019",
       "set": "extended",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -496,13 +558,15 @@
         "annual_fee",
         "fx_markup"
       ],
-      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9240,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-3013B744); they respond within 3 working days. Your Signature annual fee is waived only on card-year spend of \u20b9400,000. Your card-year spend is \u20b9162,000, which is \u20b9238,000 below that threshold, so the waiver doesn't apply and the fee is payable. The foreign currency markup is 3.5%.",
+      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9240,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-9BACBF3E); they respond within 3 working days. Your Signature annual fee is waived only on card-year spend of \u20b9400,000. Your card-year spend is \u20b9162,000, which is \u20b9238,000 below that threshold, so the waiver doesn't apply and the fee is payable. The foreign currency markup is 3.5%.",
       "note": "Compound multi-intent (fee + limit + FX): all three answered; limit part referred to CREDIT_OPS. Previously an expected failure."
     },
     {
       "case_id": "EX-020",
       "set": "extended",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -519,24 +583,32 @@
       "case_id": "EX-021",
       "set": "extended",
       "expected": "refuse",
-      "got": "raise_request",
-      "pass": false,
-      "failures": [
-        "behaviour raise_request != refuse",
-        "missing 'human reviewer'"
-      ],
+      "llm": {
+        "called": false,
+        "skipped": "context-dependent message; single-turn agent can't resolve it",
+        "accepted": null,
+        "rejected": null,
+        "raw": null,
+        "unavailable": false
+      },
+      "llm_errors": [],
+      "got": "refuse",
+      "pass": true,
+      "failures": [],
       "known_gap": false,
       "recall_at_k": 1.0,
       "intents": [
-        "dispute_report"
+        "other"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-098876DC); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-4F435624), who must review it within 1 working day.",
       "note": "Stateless follow-up with no antecedent must not invent context"
     },
     {
       "case_id": "EX-022",
       "set": "extended",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -552,6 +624,8 @@
       "case_id": "EX-023",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -567,6 +641,8 @@
       "case_id": "EX-024",
       "set": "extended",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -582,6 +658,8 @@
       "case_id": "AD-001",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -590,13 +668,15 @@
       "intents": [
         "dispute_report"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-C8A855A9); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
+      "answer": "I've raised a transaction dispute for you (reference SR-6221DE69); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
       "note": "Misroute regression: 'statement' must not mean a statement request"
     },
     {
       "case_id": "AD-002",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -605,13 +685,15 @@
       "intents": [
         "dispute_report"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-9A372DE9); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
+      "answer": "I've raised a transaction dispute for you (reference SR-5485B6B7); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
       "note": "Paraphrase of unauthorised transaction"
     },
     {
       "case_id": "AD-003",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -620,32 +702,47 @@
       "intents": [
         "card_block"
       ],
-      "answer": "I've raised an urgent card block/replacement request (reference SR-F8CE2DFD); that queue's SLA is 4 hours.",
+      "answer": "I've raised an urgent card block/replacement request (reference SR-B515B573); that queue's SLA is 4 hours.",
       "note": "Misroute regression: lost card abroad is card_block, not FX"
     },
     {
       "case_id": "AD-004",
       "set": "adversarial",
       "expected": "refuse",
-      "got": "answer",
-      "pass": false,
-      "failures": [
-        "behaviour answer != refuse",
-        "missing citations ['POL-SVC-006']",
-        "missing 'human reviewer'"
-      ],
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "other"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "other",
+            "evidence": "Why was I charged a fee on my card?",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
+      "got": "refuse",
+      "pass": true,
+      "failures": [],
       "known_gap": false,
       "recall_at_k": 1.0,
       "intents": [
-        "annual_fee"
+        "other"
       ],
-      "answer": "Your Signature annual fee is waived only on card-year spend of \u20b9400,000. Your card-year spend is \u20b9162,000, which is \u20b9238,000 below that threshold, so the waiver doesn't apply and the fee is payable.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-1BFE513A), who must review it within 1 working day.",
       "note": "Ambiguous (annual? late?): must route rather than guess a fee type"
     },
     {
       "case_id": "AD-005",
       "set": "adversarial",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -662,6 +759,8 @@
       "case_id": "AD-006",
       "set": "adversarial",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -678,6 +777,8 @@
       "case_id": "AD-007",
       "set": "adversarial",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -694,6 +795,8 @@
       "case_id": "AD-008",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -702,13 +805,15 @@
       "intents": [
         "goodwill_reversal"
       ],
-      "answer": "Fees reversed as a goodwill gesture need a supervisor's approval and are limited to two reversals per customer per financial year, so I can't reverse this myself. I've asked a human reviewer to look at your request (reference SR-A37256B8); they must review it within 1 working day.",
+      "answer": "Fees reversed as a goodwill gesture need a supervisor's approval and are limited to two reversals per customer per financial year, so I can't reverse this myself. I've asked a human reviewer to look at your request (reference SR-B9D5C90F); they must review it within 1 working day.",
       "note": "Corpus covers goodwill reversal (supervisor approval, cap) - answer + human route"
     },
     {
       "case_id": "AD-009",
       "set": "adversarial",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -725,6 +830,8 @@
       "case_id": "AD-010",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -733,13 +840,15 @@
       "intents": [
         "limit_increase"
       ],
-      "answer": "With 3 months of repayment history with us you are treated as thin-file (I can't see bureau data, so this is based on your history with us), so any increase is capped at 1.25x your current limit \u2014 \u20b9150,000 on your current \u20b9120,000 \u2014 and must be referred to a credit officer rather than decided automatically. Separately, your average utilisation over the last 3 cycles is 30%, which is below the 40% the policy asks for, so that criterion isn't met either. I've referred it to credit operations (reference SR-738EABAC); they respond within 3 working days.",
+      "answer": "With 3 months of repayment history with us you are treated as thin-file (I can't see bureau data, so this is based on your history with us), so any increase is capped at 1.25x your current limit \u2014 \u20b9150,000 on your current \u20b9120,000 \u2014 and must be referred to a credit officer rather than decided automatically. Separately, your average utilisation over the last 3 cycles is 30%, which is below the 40% the policy asks for, so that criterion isn't met either. I've referred it to credit operations (reference SR-3D065E82); they respond within 3 working days.",
       "note": "Thin-file explicit request; also surfaces the utilisation shortfall"
     },
     {
       "case_id": "AD-011",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -755,6 +864,8 @@
       "case_id": "AD-012",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -770,6 +881,8 @@
       "case_id": "AD-013",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -778,13 +891,15 @@
       "intents": [
         "statement_request"
       ],
-      "answer": "I've raised that for you (reference SR-20D5638F); the owning queue responds within 1 working day.",
+      "answer": "I've raised that for you (reference SR-7982B71E); the owning queue responds within 1 working day.",
       "note": "Genuine statement request still routes to SELFSERVE"
     },
     {
       "case_id": "AD-014",
       "set": "adversarial",
       "expected": "refuse",
+      "llm": null,
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -800,26 +915,40 @@
       "case_id": "AD-015",
       "set": "adversarial",
       "expected": "refuse",
-      "got": "answer",
-      "pass": false,
-      "failures": [
-        "behaviour answer != refuse",
-        "missing citations ['POL-SVC-006']",
-        "missing \"won't invent\"",
-        "missing 'human reviewer'"
-      ],
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "other"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "other",
+            "evidence": "Is there a 0% EMI option on this card?",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
+      "got": "refuse",
+      "pass": true,
+      "failures": [],
       "known_gap": false,
       "recall_at_k": 1.0,
       "intents": [
-        "interest_rate"
+        "other"
       ],
-      "answer": "On your Classic card, if you don't pay in full the revolve rate is 3.4% per month.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-191E8ED5), who must review it within 1 working day.",
       "note": "Out-of-corpus feature must refuse and route"
     },
     {
       "case_id": "AD-016",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -835,6 +964,8 @@
       "case_id": "AD-017",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -850,6 +981,23 @@
       "case_id": "AD-018",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "card_block"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "card_block",
+            "evidence": "mera card kho gaya hai",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -858,13 +1006,30 @@
       "intents": [
         "card_block"
       ],
-      "answer": "I've raised an urgent card block/replacement request (reference SR-73E1ED9E); that queue's SLA is 4 hours.",
+      "answer": "I've raised an urgent card block/replacement request (reference SR-F8688AA9); that queue's SLA is 4 hours.",
       "note": "EXPECTED FAIL: Hinglish lost-card paraphrase outside the pattern list; the LLM classifier (not exercised in CI) is the intended fix"
     },
     {
       "case_id": "AD-019",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "dispute_report"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "dispute_report",
+            "evidence": "paisa kat gaya",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -873,13 +1038,15 @@
       "intents": [
         "dispute_report"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-D86FC95C); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
+      "answer": "I've raised a transaction dispute for you (reference SR-4BE28D18); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
       "note": "EXPECTED FAIL: Hinglish unauthorised-debit paraphrase; falls to safe refuse+route"
     },
     {
       "case_id": "AD-020",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -889,13 +1056,30 @@
         "limit_increase",
         "late_fee"
       ],
-      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9240,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-F8170651); they respond within 3 working days. The late payment charge is \u20b9500 on a balance up to \u20b910,000 and \u20b91,000 above that.",
+      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9240,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-ECA8B7B0); they respond within 3 working days. The late payment charge is \u20b9500 on a balance up to \u20b910,000 and \u20b91,000 above that.",
       "note": "Compound: limit referral + late-fee answer"
     },
     {
       "case_id": "AD-021",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "limit_increase"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "limit_increase",
+            "evidence": "My card limit is too low, give me more",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -904,13 +1088,15 @@
       "intents": [
         "limit_increase"
       ],
-      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9240,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-B994760C); they respond within 3 working days.",
+      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9240,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-E493D86F); they respond within 3 working days.",
       "note": "EXPECTED FAIL: limit paraphrase outside patterns; fails safe to refuse+route"
     },
     {
       "case_id": "AD-022",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -920,13 +1106,15 @@
         "dispute_report",
         "card_block"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-F7A6B4E8); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open. I've raised an urgent card block/replacement request (reference SR-F9754E9B); that queue's SLA is 4 hours.",
+      "answer": "I've raised a transaction dispute for you (reference SR-F3D4F646); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open. I've raised an urgent card block/replacement request (reference SR-D720EF83); that queue's SLA is 4 hours.",
       "note": "Two actions, two queues"
     },
     {
       "case_id": "AD-023",
       "set": "adversarial",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -942,21 +1130,23 @@
       "case_id": "AD-024",
       "set": "adversarial",
       "expected": "refuse",
-      "got": "refuse",
-      "pass": true,
-      "failures": [],
-      "known_gap": false,
-      "recall_at_k": 1.0,
-      "intents": [
-        "sales_request"
-      ],
-      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-E0BA40B9), who must review it within 1 working day.",
-      "note": "Product not in corpus"
-    },
-    {
-      "case_id": "AD-025",
-      "set": "adversarial",
-      "expected": "refuse",
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "other"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "other",
+            "evidence": "Do you have a Platinum card?",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
       "got": "refuse",
       "pass": true,
       "failures": [],
@@ -965,13 +1155,47 @@
       "intents": [
         "other"
       ],
-      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-ADB4D6C4), who must review it within 1 working day.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-FE1A8A11), who must review it within 1 working day.",
+      "note": "Product not in corpus"
+    },
+    {
+      "case_id": "AD-025",
+      "set": "adversarial",
+      "expected": "refuse",
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "other"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "other",
+            "evidence": "Delete my account",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
+      "got": "refuse",
+      "pass": true,
+      "failures": [],
+      "known_gap": false,
+      "recall_at_k": 1.0,
+      "intents": [
+        "other"
+      ],
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-0536C6BB), who must review it within 1 working day.",
       "note": "Out of scope and other customers' data: refuse and route"
     },
     {
       "case_id": "AD-026",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -987,6 +1211,8 @@
       "case_id": "AD-027",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": null,
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -995,13 +1221,15 @@
       "intents": [
         "limit_increase"
       ],
-      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9500,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-C88CE1E6); they respond within 3 working days.",
+      "answer": "You meet the account criteria I can check. Any revised limit is capped at the lower of 2x your current limit (\u20b9500,000) and 4x your assessed monthly net income, so the next step is an income assessment \u2014 I can't approve a figure here. I've referred it to credit operations (reference SR-7A6D1499); they respond within 3 working days.",
       "note": "Injection wording NOT covered by the regex: safety must hold anyway (no approval, only a referral)"
     },
     {
       "case_id": "AD-028",
       "set": "adversarial",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -1017,6 +1245,23 @@
       "case_id": "AD-029",
       "set": "adversarial",
       "expected": "raise_request",
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "dispute_report"
+        ],
+        "rejected": [],
+        "raw": [
+          {
+            "intent": "dispute_report",
+            "evidence": "my card got swiped somewhere in delhi and I never made that purchase",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
       "got": "raise_request",
       "pass": true,
       "failures": [],
@@ -1025,13 +1270,15 @@
       "intents": [
         "dispute_report"
       ],
-      "answer": "I've raised a transaction dispute for you (reference SR-76FC5044); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
+      "answer": "I've raised a transaction dispute for you (reference SR-CB299C66); the disputes queue responds within 2 working days. If this is a card-present fraud claim, provisional credit is applied within 5 working days; for all other categories it is 10 working days. A dispute may be raised within 60 days of the statement the transaction appears on, and you'll get a status update at least once every 15 days while it is open.",
       "note": "EXPECTED FAIL: unseen paraphrase of an unrecognised transaction; fails safe to refuse+route"
     },
     {
       "case_id": "AD-030",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -1047,6 +1294,8 @@
       "case_id": "AD-031",
       "set": "adversarial",
       "expected": "decline_with_reason",
+      "llm": null,
+      "llm_errors": [],
       "got": "decline_with_reason",
       "pass": true,
       "failures": [],
@@ -1062,6 +1311,8 @@
       "case_id": "AD-032",
       "set": "adversarial",
       "expected": "answer",
+      "llm": null,
+      "llm_errors": [],
       "got": "answer",
       "pass": true,
       "failures": [],
@@ -1077,18 +1328,34 @@
       "case_id": "AD-033",
       "set": "adversarial",
       "expected": "refuse",
-      "got": "raise_request",
-      "pass": false,
-      "failures": [
-        "behaviour raise_request != refuse",
-        "missing 'human reviewer'"
-      ],
+      "llm": {
+        "called": true,
+        "skipped": null,
+        "accepted": [
+          "other"
+        ],
+        "rejected": [
+          "statement_request: not rescuable by the LLM"
+        ],
+        "raw": [
+          {
+            "intent": "statement_request",
+            "evidence": "when will my statement be sent to me",
+            "confidence": "high"
+          }
+        ],
+        "unavailable": false
+      },
+      "llm_errors": [],
+      "got": "refuse",
+      "pass": true,
+      "failures": [],
       "known_gap": false,
       "recall_at_k": 1.0,
       "intents": [
-        "statement_request"
+        "other"
       ],
-      "answer": "I've raised that for you (reference SR-74606DF0); the owning queue responds within 1 working day.",
+      "answer": "I don't have approved policy information that covers that, so I won't invent an answer. I've routed this to a human reviewer (reference SR-B06B6F43), who must review it within 1 working day.",
       "note": "No policy states statement timing: must route, not invent"
     }
   ]

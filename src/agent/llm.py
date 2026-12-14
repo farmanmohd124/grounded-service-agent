@@ -9,7 +9,7 @@ otherwise anthropic):
 Both use *forced tool calling*, so the model can only return JSON that matches a
 schema:
 
-  classify()  -> intents (enum list) + language          [prompts/intent_classifier_v2.md]
+  classify()  -> intents (enum list) + language          [prompts/intent_classifier_v3.md]
   draft()     -> rewording of already-verified claims     [prompts/answer_drafter_v1.md]
 
 The model never decides behaviour, figures, queues or citations. classify()
@@ -70,11 +70,18 @@ LANGUAGES = ["en", "hi", "hinglish", "other"]
 # size and range limits are enforced in code below, not by the provider.
 INTENT_TOOL = {
     "name": "submit_intents",
-    "description": "Report the customer's intents (at most 4) and language.",
+    "description": "Report the customer's intents (at most 4), each with verbatim evidence and a confidence, plus the language.",
     "input_schema": {
         "type": "object",
         "properties": {
-            "intents": {"type": "array", "items": {"type": "string", "enum": INTENTS}},
+            "intents": {"type": "array", "items": {
+                "type": "object",
+                "properties": {
+                    "intent": {"type": "string", "enum": INTENTS},
+                    "evidence": {"type": "string"},
+                    "confidence": {"type": "string", "enum": ["high", "low"]},
+                },
+                "required": ["intent", "evidence", "confidence"]}},
             "language": {"type": "string", "enum": LANGUAGES},
         },
         "required": ["intents", "language"],
@@ -259,16 +266,27 @@ def _run(system: str, user: str, tool: dict, validate, transport=None):
 
 
 def classify(message: str, transport=None):
-    """Returns ({"intents": [...], "language": str}, model, usage)."""
+    """Returns ({"items": [{intent, evidence, confidence}], "intents": [names], "language"}, model, usage).
+    Structure/enum validation only; whether to *trust* each item (evidence really in the
+    message, high confidence, allowed intent) is decided by the caller."""
     def check(inp: dict) -> dict:
-        intents = inp["intents"]
-        if (not isinstance(intents, list) or not 1 <= len(intents) <= 4
-                or any(i not in INTENTS for i in intents)):
-            raise ValueError(f"invalid intents {intents!r}")
+        items = inp["intents"]
+        if not isinstance(items, list) or not 1 <= len(items) <= 4:
+            raise ValueError(f"invalid intents {items!r}")
+        clean = []
+        for it in items:
+            if isinstance(it, str):                   # tolerate models that return bare enum strings
+                it = {"intent": it, "evidence": "", "confidence": "low"}
+            if (not isinstance(it, dict) or it.get("intent") not in INTENTS
+                    or it.get("confidence") not in ("high", "low")
+                    or not isinstance(it.get("evidence", ""), str)):
+                raise ValueError(f"invalid intent item {it!r}")
+            clean.append({"intent": it["intent"], "evidence": it.get("evidence", "").strip(),
+                          "confidence": it["confidence"]})
         lang = inp.get("language", "other")
-        return {"intents": list(dict.fromkeys(intents)),
+        return {"items": clean, "intents": list(dict.fromkeys(c["intent"] for c in clean)),
                 "language": lang if lang in LANGUAGES else "other"}
-    return _run(prompt_text("intent_classifier_v2"),
+    return _run(prompt_text("intent_classifier_v3"),
                 f"<customer_message>\n{message}\n</customer_message>",
                 INTENT_TOOL, check, transport)
 

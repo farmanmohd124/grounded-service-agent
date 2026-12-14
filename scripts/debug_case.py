@@ -27,7 +27,9 @@ print("regex intents :", classify_intents(question))
 if llm.available():
     try:
         result, model, usage = llm.classify(question)
-        print("LLM raw intents:", result["intents"], "| language:", result["language"], "| model:", model, usage)
+        print("LLM raw items  :", result["items"], "| language:", result["language"], "| model:", model, usage)
+        from agent.agent import RESCUE_ALLOWED, accept_llm_items
+        print("accepted (rescue gate):", accept_llm_items(result["items"], question, RESCUE_ALLOWED))
     except llm.LLMUnavailable as exc:
         print("LLM failed     :", exc)
 r = Agent().handle(customer, question)

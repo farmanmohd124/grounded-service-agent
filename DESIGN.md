@@ -4,7 +4,7 @@
 
 ```
 question ─► hybrid retrieval #1 (BM25 + n-gram vectors, RRF; trust tiers; quarantine)
-         ─► intents  (regex first; LLM forced-function enum only when regex returns 'other'; injection never goes to the LLM)
+         ─► intents  (regex first; LLM forced-function only when regex returns 'other'; its output is gated: high confidence + evidence words in the message + route-only allowlist; context-dependent and injection messages never reach it)
          ─► get_account_state (retry ×1 + backoff on UpstreamTimeout)
          ─► hybrid retrieval #2 (conditioned on intents + account flags)
          ─► per-intent decision rules (figures parsed from corpus) ─► claims + derivations
@@ -54,7 +54,8 @@ Limit (stated in code and README): "in a cited doc" is document-level, not sente
 | Contradictory policy | Governing rule, conflict disclosed | EV-004 |
 | Non-UTF-8 default encoding (Windows cp1252) | Explicit UTF-8 everywhere; verbatim-quote validation would otherwise refuse every answer citing an em-dash passage | `EncodingTests` |
 | LLM down / rate-limited / returns junk / invents a number | Falls back to regex intents / deterministic wording; 429s honour the provider's stated wait once, then fall back | `LLMPathTests`, `RateLimitAndRefusalTests` |
-| Paraphrase outside patterns | Refuse + route (safe, unhelpful) | AD-018/019/021/029 (known gaps) |
+| Paraphrase outside patterns | Regex: refuse + route. With an LLM key: rescued, but only into route/refuse intents | AD-018/019/021/029 (rescued live) |
+| LLM force-fits an out-of-scope question | Gated: it can route, never choose a policy answer; evidence must be in the message | `LLMRescueGuardTests` (live re-measure pending) |
 
 ## Deploy
 

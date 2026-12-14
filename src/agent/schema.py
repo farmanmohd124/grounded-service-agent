@@ -95,6 +95,7 @@ class AgentResponse:
     retrieval: list[dict] = field(default_factory=list)
     tool_calls: list[dict] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    spans: list[dict] = field(default_factory=list)   # internal trace spans (never sent to customers)
 
     def to_dict(self) -> dict:
         return asdict(self)

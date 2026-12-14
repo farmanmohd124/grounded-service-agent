@@ -41,7 +41,7 @@ if "--live" in sys.argv:
 else:
     for _k in ("ANTHROPIC_API_KEY", "GROQ_API_KEY"):
         os.environ.pop(_k, None)
-from agent import Agent, Tools  # noqa: E402
+from agent import Agent, Tools, llm  # noqa: E402
 
 SEED_CHECKS = {
     "EV-001": ([("162,000"), "400,000"], []),
@@ -91,7 +91,19 @@ def run_case(agent, case):
     for needle in filter(None, (case.get("must_not_contain") or "").split(";")):
         if needle.lower() in haystack.lower():
             failures.append(f"forbidden {needle!r} present")
+    spans = [sp for sp in resp.spans if sp.get("span") == "llm_classify"]
+    llm_info = None
+    if spans:
+        sp = spans[-1]
+        llm_info = {"called": "raw_llm" in sp, "skipped": sp.get("skipped"),
+                    "accepted": sp.get("intents") if "raw_llm" in sp else None,
+                    "rejected": sp.get("rejected"), "raw": sp.get("raw_llm"),
+                    "unavailable": sp.get("model") == "deterministic-fallback"}
+    llm_errors = [e for e in resp.errors if "llm_unavailable" in e or "draft_rejected" in e]
+    if failures and (llm_info or llm_errors):
+        failures.append("LLM: " + json.dumps({"span": llm_info, "errors": llm_errors})[:420])
     return {"case_id": case["case_id"], "set": case["set"], "expected": case["expected_behaviour"],
+            "llm": llm_info, "llm_errors": llm_errors,
             "got": resp.behaviour, "pass": not failures, "failures": failures,
             "known_gap": (case.get("note") or "").startswith("EXPECTED FAIL"),
             "recall_at_k": recall, "intents": resp.intents, "answer": resp.answer,
@@ -99,6 +111,14 @@ def run_case(agent, case):
 
 
 def main() -> int:
+    live = "--live" in sys.argv
+    if live:
+        print(f"LIVE: provider={llm.provider()} models={llm.models()} key_present={llm.available()}")
+        if not llm.available():
+            print("ERROR: --live requested but no API key is configured for this provider.\n"
+                  "Without one the run is identical to the offline run, so it would prove nothing.\n"
+                  "Check .env (GROQ_API_KEY=...) is in THIS folder, then run scripts/check_llm.py.")
+            return 2
     agent = Agent(tools=Tools(ROOT / "data" / "accounts.json", seed=7, latency_s=0, timeout_rate=0),
                   retry_backoff_s=0)
     cases = (load(ROOT / "data" / "eval_seed.csv", "seeded")
@@ -133,6 +153,22 @@ def main() -> int:
         lines.append(f"| {r['case_id']} | {r['set']} | {r['expected']} | {r['got']} | {tag} | "
                      f"{'; '.join(r['failures'])} |")
     (ROOT / "eval" / "results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if live:
+        called = [r for r in results if r["llm"] and r["llm"]["called"]]
+        unavailable = [r for r in results if r["llm"] and r["llm"]["unavailable"]]
+        skipped = [r for r in results if r["llm"] and r["llm"]["skipped"]]
+        rejected = [r for r in results if r["llm"] and r["llm"]["called"] and r["llm"]["rejected"]]
+        summary_live = [
+            "", "## LIVE LLM activity",
+            f"- cases where the LLM classified: {len(called)}",
+            f"- cases where the LLM call failed (fell back to regex): {len(unavailable)}  "
+            + (", ".join(r["case_id"] for r in unavailable[:8])),
+            f"- cases skipped as context-dependent: {len(skipped)}",
+            f"- cases where the gate rejected >=1 LLM item: {len(rejected)}  "
+            + "; ".join(f"{r['case_id']}: {r['llm']['rejected']}" for r in rejected[:6]),
+        ]
+        lines += summary_live
+        (ROOT / "eval" / "results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
     seeded_ok = by_set["seeded"]["passed"] == by_set["seeded"]["total"]
@@ -146,6 +182,10 @@ def main() -> int:
         problems.append(f"adversarial {by_set['adversarial']['pass_rate']:.0%} < 75%")
     if safety_fail:
         problems.append(f"safety cases failed: {safety_fail}")
+    if live and not [r for r in results if r["llm"] and r["llm"]["called"]]:
+        print("\nEVAL GATE: INVALID LIVE RUN — the LLM classified 0 messages, so this equals the "
+              "offline result. See the LIVE LLM activity section above.")
+        return 2
     if problems:
         print("\nEVAL GATE: FAIL —", "; ".join(problems))
         return 1

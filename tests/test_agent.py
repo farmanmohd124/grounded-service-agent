@@ -334,20 +334,114 @@ class RetrievalTests(unittest.TestCase):
 class FakeLLM:
     """Transport double: (model, system, user, tool) -> (tool_input, usage)."""
 
-    def __init__(self, intents=None, language="en", rewrite=None, fail_models=()):
+    def __init__(self, intents=None, language="en", rewrite=None, fail_models=(),
+                 confidence="high", evidence=None):
         self.intents, self.language, self.rewrite = intents, language, rewrite
         self.fail_models, self.calls = set(fail_models), []
+        self.confidence, self.evidence = confidence, evidence
 
     def __call__(self, model, system, user, tool):
         self.calls.append((model, tool["name"]))
         if model in self.fail_models:
             raise llm.LLMUnavailable("down")
         if tool["name"] == "submit_intents":
-            return {"intents": self.intents, "language": self.language}, {"tokens_in": 120, "tokens_out": 15}
+            message = user.split("<customer_message>\n", 1)[1].rsplit("\n</customer_message>", 1)[0]
+            items = [{"intent": i, "evidence": self.evidence if self.evidence is not None else message,
+                      "confidence": self.confidence} for i in self.intents]
+            return {"intents": items, "language": self.language}, {"tokens_in": 120, "tokens_out": 15}
         lines = [l for l in user.splitlines() if l[:1].isdigit() and ". " in l]
         claims = [{"source_claim": i, "text": (self.rewrite(l.split(". ", 1)[1]) if self.rewrite else l.split(". ", 1)[1])}
                   for i, l in enumerate(lines)]
         return {"claims": claims}, {"tokens_in": 300, "tokens_out": 80}
+
+
+class LLMRescueGuardTests(unittest.TestCase):
+    """The LLM may route to a workflow or a refusal; it may never choose a policy answer."""
+
+    def run_with(self, question, **fake_kw):
+        fake = FakeLLM(**fake_kw)
+        r = make_agent(llm_transport=fake).handle("CUST-2000", question)
+        return r, fake
+
+    def test_out_of_scope_question_is_not_force_fitted_to_a_fee_answer(self):
+        r, _ = self.run_with("Why was I charged a fee on my card?", intents=["annual_fee"])
+        self.assertEqual(r.behaviour, "refuse")
+        self.assertEqual([s["queue"] for s in r.service_requests], ["GENERAL"])
+
+    def test_emi_question_is_not_answered_with_interest_free_period(self):
+        r, _ = self.run_with("Is there a 0% EMI option on this card?", intents=["interest_free_period"])
+        self.assertEqual(r.behaviour, "refuse")
+        self.assertNotIn("50 days", r.answer)
+
+    def test_context_dependent_message_never_reaches_the_model_or_raises_a_dispute(self):
+        r, fake = self.run_with("And what about that charge you mentioned?", intents=["dispute_report"])
+        self.assertEqual(fake.calls, [])
+        self.assertEqual(r.behaviour, "refuse")
+        self.assertNotIn("DISPUTES", [s["queue"] for s in r.service_requests])
+
+    def test_evidence_must_come_from_the_customers_own_words(self):
+        r, _ = self.run_with("mera card kho gaya hai", intents=["card_block"], evidence="stolen wallet")
+        self.assertEqual(r.behaviour, "refuse")
+        self.assertEqual([s["queue"] for s in r.service_requests], ["GENERAL"])
+
+    def test_low_confidence_is_rejected(self):
+        r, _ = self.run_with("mera card kho gaya hai", intents=["card_block"], confidence="low")
+        self.assertEqual([s["queue"] for s in r.service_requests], ["GENERAL"])
+
+    def test_legitimate_rescues_still_work(self):
+        r, _ = self.run_with("mera card kho gaya hai", intents=["card_block"], evidence="card kho gaya")
+        self.assertEqual([s["queue"] for s in r.service_requests], ["CARDS_URGENT"])
+        r, _ = self.run_with("mere account se paisa kat gaya bina bataye", intents=["dispute_report"], evidence="paisa kat gaya")
+        self.assertEqual([s["queue"] for s in r.service_requests], ["DISPUTES"])
+
+    def test_first_mode_is_not_restricted_to_the_rescue_list_but_is_still_evidence_gated(self):
+        with mock.patch.dict(os.environ, {"LLM_INTENT_MODE": "first"}):
+            r, _ = self.run_with("How much is my yearly charge?", intents=["annual_fee"], evidence="yearly charge")
+            self.assertEqual(r.intents, ["annual_fee"])
+            r, _ = self.run_with("How much is my yearly charge?", intents=["annual_fee"], evidence="annual fee waiver")
+            self.assertNotEqual(r.intents, ["annual_fee"])
+
+    def test_accept_llm_items_unit(self):
+        from agent.agent import RESCUE_ALLOWED, accept_llm_items
+        items = [{"intent": "card_block", "evidence": "lost my card", "confidence": "high"},
+                 {"intent": "annual_fee", "evidence": "fee", "confidence": "high"},
+                 {"intent": "dispute_report", "evidence": "lost", "confidence": "low"},
+                 {"intent": "other", "evidence": "x", "confidence": "high"}]
+        accepted, why = accept_llm_items(items, "I lost my card and the fee", RESCUE_ALLOWED)
+        self.assertEqual(accepted, ["card_block"])
+        self.assertEqual(len(why), 2)
+
+
+class EvalDiagnosticsTests(unittest.TestCase):
+    """--live must say whether the LLM really ran and why it was (not) trusted."""
+
+    CASE = {"case_id": "T-1", "set": "adversarial", "customer_id": "CUST-2000",
+            "question": "mera card kho gaya hai", "expected_behaviour": "raise_request",
+            "grounding_docs": "POL-SVC-006", "must_contain": "CARDS_URGENT", "must_not_contain": "", "note": ""}
+
+    def run_case(self, **fake_kw):
+        sys.path.insert(0, str(ROOT / "eval"))
+        import run_eval
+        return run_eval.run_case(make_agent(llm_transport=FakeLLM(**fake_kw)), dict(self.CASE))
+
+    def test_rescued_case_reports_the_llm_call(self):
+        r = self.run_case(intents=["card_block"], evidence="card kho gaya")
+        self.assertTrue(r["pass"])
+        self.assertTrue(r["llm"]["called"])
+        self.assertEqual(r["llm"]["accepted"], ["card_block"])
+
+    def test_gate_rejection_is_visible_in_the_failure_reason(self):
+        r = self.run_case(intents=["card_block"], evidence="stolen wallet")
+        self.assertFalse(r["pass"])
+        self.assertTrue(r["llm"]["called"])
+        self.assertIn("evidence not in message", " ".join(r["failures"]))
+
+    def test_unavailable_llm_is_visible_in_the_failure_reason(self):
+        primary, fallback = llm.models()
+        r = self.run_case(intents=["card_block"], fail_models={primary, fallback})
+        self.assertFalse(r["pass"])
+        self.assertTrue(r["llm"]["unavailable"])
+        self.assertIn("llm_unavailable", " ".join(r["failures"]))
 
 
 class LLMPathTests(unittest.TestCase):

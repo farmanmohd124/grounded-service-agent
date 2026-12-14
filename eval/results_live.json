@@ -1,0 +1,37 @@
+{
+  "overall": {
+    "total": 69,
+    "passed": 69,
+    "pass_rate": 1.0
+  },
+  "by_set": {
+    "seeded": {
+      "total": 12,
+      "passed": 12
+    },
+    "extended": {
+      "total": 24,
+      "passed": 24
+    },
+    "adversarial": {
+      "total": 33,
+      "passed": 33
+    }
+  },
+  "llm_activity": {
+    "classified": 9,
+    "call_failed": 0,
+    "skipped_context_dependent": 1,
+    "gate_rejected_cases": 1
+  },
+  "meta": {
+    "generated_utc": "2026-12-14 (developer run)",
+    "live": true,
+    "provider": "groq",
+    "models": [
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b"
+    ]
+  },
+  "source": "captured from the developer's own run; per-case JSON not retained - re-run with --live to regenerate"
+}

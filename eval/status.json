@@ -1,0 +1,18 @@
+{
+  "live": {
+    "gate": "PASS",
+    "when": "2026-12-14 (developer run)"
+  },
+  "manifest": {
+    "summary": "OK",
+    "when": "2026-12-14 10:53 UTC"
+  },
+  "tests": {
+    "summary": "98 passed",
+    "when": "2026-12-14 10:53 UTC"
+  },
+  "offline": {
+    "gate": "PASS",
+    "when": "2026-12-14 10:53 UTC"
+  }
+}

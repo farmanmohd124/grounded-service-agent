@@ -217,6 +217,40 @@ SUPPRESS = {
     "card_block": {"fx_markup", "statement_request"},
 }
 MAX_INTENTS = 4
+# What the LLM may *rescue* when the regex can't place a message. Principle: the model may
+# route a customer to a deterministic workflow or a refusal, but may never choose a
+# policy *answer*. Measured live: left unrestricted it force-fitted out-of-scope questions
+# ("0% EMI option?" -> interest-free period, "why was I charged a fee?" -> annual fee) and
+# even raised a service request for a context-free "what about that charge you mentioned?".
+RESCUE_ALLOWED = {"limit_increase", "dispute_report", "card_block", "complaint",
+                  "injection", "score_disclosure"}
+CONTEXT_DEPENDENT = re.compile(
+    r"^\s*(and|also|what about|how about|ok|okay|so)\b|\b(you mentioned|you said|as discussed|"
+    r"we discussed|earlier|that one|the other one)\b", re.I)
+_WORDS = re.compile(r"[\w']+", re.UNICODE)
+
+
+def accept_llm_items(items: list[dict], question: str, allowed: set[str] | None) -> tuple[list[str], list[str]]:
+    """Deterministic gate on the LLM's intents. Returns (accepted intent names, rejection reasons).
+    An item is accepted only if: confidence is high, its evidence words all occur in the
+    customer's message (so it can't cite words that aren't there), and — in rescue mode —
+    the intent is in `allowed`. "other" is only valid alone."""
+    msg_words = {w for w in _WORDS.findall(question.lower())}
+    accepted, why = [], []
+    for it in items:
+        name = it["intent"]
+        if name == "other":
+            continue
+        ev = {w for w in _WORDS.findall(it["evidence"].lower())}
+        if it["confidence"] != "high":
+            why.append(f"{name}: low confidence")
+        elif not ev or not ev <= msg_words:
+            why.append(f"{name}: evidence not in message")
+        elif allowed is not None and name not in allowed:
+            why.append(f"{name}: not rescuable by the LLM")
+        else:
+            accepted.append(name)
+    return list(dict.fromkeys(accepted)), why
 # Intents that can be answered with no account record (timeout-safe).
 NO_ACCOUNT_OK = {"fx_markup", "late_fee", "cash_advance", "duplicate_statement", "minimum_due",
                  "kyc", "income_assessment", "lounge", "dispute_info", "dispute_status",
@@ -425,6 +459,7 @@ class Agent:
         resp.prompt_version = prompts_used
         resp.model = "+".join(dict.fromkeys(models_used)) or DETERMINISTIC_MODEL
         resp.errors = list(tracer.errors)
+        resp.spans = tracer.spans
         resp.latency_ms = tracer.latency_ms()
         tracer.emit({"customer_id": customer_id, "question": question, "intents": intents,
                      "language": language, "behaviour": resp.behaviour, "model": resp.model,
@@ -436,7 +471,7 @@ class Agent:
 
     # -- stages ---------------------------------------------------------
     def _intents(self, question, tracer, usage, prompts_used, models_used):
-        """Regex first, LLM as a rescue classifier.
+        """Regex first, LLM as a gated rescue classifier.
 
         Measured live (Groq gpt-oss): letting the LLM override the regex *lowered* the
         eval score (65 -> 57/69) — it dropped intents the regex had right. So the LLM is
@@ -451,6 +486,9 @@ class Agent:
             return regex, language
         if mode != "first" and regex != ["other"]:
             return regex, language                       # regex is confident: no LLM call at all
+        if CONTEXT_DEPENDENT.search(question):
+            tracer.span("llm_classify", skipped="context-dependent message; single-turn agent can't resolve it")
+            return ["other"], language
         try:
             result, model, u = llm.classify(question, self.llm_transport)
         except llm.LLMUnavailable as exc:
@@ -458,15 +496,16 @@ class Agent:
             tracer.span("llm_classify", model="deterministic-fallback", intents=regex)
             return regex, language
         self._add_usage(usage, "classify", model, u, question, " ".join(result["intents"]))
-        prompts_used["intent_classifier"] = llm.prompt_version("intent_classifier_v2")
+        prompts_used["intent_classifier"] = llm.prompt_version("intent_classifier_v3")
         models_used.append(model)
-        intents = [i for i in result["intents"] if i != "other"] or ["other"]   # "other" is only valid alone
+        intents, rejected = accept_llm_items(result["items"], question,
+                                             None if mode == "first" else RESCUE_ALLOWED)
         if "injection" in intents:
             intents = [i for i in intents if i in ("injection", "score_disclosure")]
-        elif intents == ["other"] and regex != ["other"]:
-            intents = regex       # LLM unsure, but a deterministic pattern matched
+        if not intents:
+            intents = regex if regex != ["other"] else ["other"]
         tracer.span("llm_classify", model=model, mode=mode, intents=intents,
-                    raw_llm_intents=result["intents"], regex_intents=regex, agrees=intents == regex)
+                    raw_llm=result["items"], rejected=rejected, regex_intents=regex)
         lang = result["language"]
         return intents, (lang if lang != "other" else language)
 
